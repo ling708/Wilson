@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You TGP 💌</title>
+    <link href="https://fonts.cdnfonts.com/css/ananda-black" rel="stylesheet">
+    
+    <style>
+        /* Previous styles remain the same until .btn-no */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fff5ec;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .logo {
+            position: relative;
+            width: "80px";
+            height: "80px";
+            Z-index: 1; 
+        }
+
+        .background-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #fff5ec;
+            animation: float 6s infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .envelope {
+            width: 300px;
+            height: 200px;
+            background: #d9d9d9;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.5s ease;
+            cursor: pointer;
+        }
+
+        .envelope.open {
+            transform: translateY(0);
+            z-index: 3;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            width: 100%;
+            height: 100px;
+            background: #737373;
+            clip-path: polygon(0 50%, 50% 0, 100% 50%, 100% 100%, 0 100%);
+            transform: rotateX(180deg);
+            transition: transform 0.5s ease;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(0deg);
+            transform: translate(0px, -90px);
+            z-index: -1;
+        }
+
+        .heart-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            color: #737373;
+            opacity: 2;
+            transition: opacity 0.5s ease;
+        }
+
+        .envelope.open .heart-container {
+            opacity: 0;
+        }
+
+        .letter {
+            position: absolute;
+            width: 280px;
+            height: 250px;
+            background: white;
+            top: 10px;
+            left: 10px;
+            transition: all 0.5s ease;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            transform: translateY(0);
+            opacity: 0;
+            z-index: 2;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+            padding-top: 15%;
+        }
+
+        .envelope.open .letter {
+            transform: translateY(-180px);
+            opacity: 1;
+        }
+
+        .letter h2 {
+            margin-top: 0;
+            margin-bottom: 0;
+            color: #000000;
+        }
+
+        .letter p {
+            margin: 5px 0;
+            line-height: 1.3;
+            font-size:x-small;
+            color: #666;
+            text-align: left;
+        }
+
+        .buttons {
+            position: relative;
+            bottom: -120%;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            z-index: 4;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-yes {
+            background: #494949;
+            color: white;
+            position: fixed;
+            left: 0%;
+            width: 130px;
+            /* Fixed width */
+            height: 40px;
+            /* Fixed height */
+        }
+
+        .btn-yes:hover {
+            background: #000000;
+            transform: scale(1.05);
+        }
+
+        .btn-no {
+            background: #494949;
+            color: white;
+            position: absolute;
+            transition: all 0.2s ease;
+            top: auto;
+            left: auto;
+            right: 0%;
+            width: 130px;
+            /* Fixed width */
+            height: 40px;
+            /* Fixed height */
+        }
+
+        .hide {
+            display: none;
+        }
+
+        @import url('https://fonts.cdnfonts.com/css/ananda-black');
+
+        .unselectable {
+            position: absolute;
+            font-family: 'Ananda Black', sans-serif;
+            font-family: 'Ananda', sans-serif;
+            z-index: 2;
+            top: 5%;
+        }
+
+        .unselectable {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+    </style>
+
+</head>
+
+<body>
+    
+    <div id="background-hearts" class="background-hearts"></div>
+
+    <div class="container">
+        <div>
+            <img src="TGP_logo.png" height="220px" weight="220px" class="logo">
+        </div>
+        <h1 class="unselectable">To: Wilson</h1>
+        <div class="envelope">
+            <div class="envelope-flap"></div>
+            <div class="letter">
+                <p>九个星期里，给我最多东西做的就是你了，虽然很忙，但还是很感激你一直给我尝试不一样的 task （虽然偶尔你给的 instructions 有点乱七八糟）</p>
+                <p>也很感谢你总是很有耐心地回答我的一大堆 clarification，觉得每次你回答别人问题时，不管 land matters or 其他事，就给人一种很稳重可靠的印象</p>
+                <p>我也想为我斜眼你的举动说一声抱歉，真的不是故意的，只是有时候脑宕机不知道怎样回应你开的玩笑</p>
+                <p>还有，你习惯性说的那句“小心驾车”，也许是个顺口的小事，但它真切地让身为 intern 的我，感受到老板对员工的一份关心</p>
+                <p>总之，很感谢 TGP，感谢你，愿意给我这个学习机会 #以后陪你抽一根🚬</p>
+            </div>
+            <div class="buttons">
+                <button class="btn btn-yes">Open</button>
+                <button class="btn btn-no" id="noButton" onmouseover="moveButton()" onclick="moveButton()">Don't
+                    Open</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const backgroundHearts = document.querySelector('.background-hearts');
+
+        function createHeart() {
+            const heart = document.createElement('img');
+            heart.className = 'heart';
+            heart.src = 'cat.png' // change for background 
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 50 + 20 + 'px';
+            heart.style.animationDuration = '6s';
+            heart.style.width = '200px';
+            heart.style.height = '200px';
+            heart.style.position = 'absolute';
+            backgroundHearts.appendChild(heart);
+            // setInterval(createHeart, 5000);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        function moveButton() {
+            const button = document.getElementById('noButton');
+
+            newTop = getRndInteger(-400, 100);
+            newLeft = getRndInteger(-100, 300);
+            console.log(newTop + "->" + newLeft)
+
+            button.style.top = `${newTop}px`;
+            button.style.left = `${newLeft}px`;
+        }
+
+        function getRndInteger(min, max) {
+            return Math.floor(Math.random() * (max - min)) + min;
+        }
+
+        const envelope = document.querySelector('.envelope');
+        const yesBtn = document.querySelector('.btn-yes');
+
+        yesBtn.addEventListener('click', () => {
+            envelope.classList.add('open');
+            backgroundHearts.style.opacity = '1';
+
+            // Start creating hearts
+            const heartsInterval = setInterval(createHeart, 200);
+
+            // Hide buttons
+            document.querySelector('.buttons').classList.add('hide');
+
+            // Stop creating hearts after 5 seconds
+            setTimeout(() => {
+                clearInterval(heartsInterval);
+            }, 5000);
+        });
+    </script>
+</body>
+
+</html>
